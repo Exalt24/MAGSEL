@@ -1,0 +1,104 @@
+{
+  "contentRev": "bundled-1",
+  "places": [
+    {
+      "_id": "place-library",
+      "name": "Community Library",
+      "blurb": "A quiet library with long study tables and a window seat.",
+      "x": 26,
+      "y": 40,
+      "color": "#4f8fd8",
+      "scenarioId": "scenario-quiet-reader"
+    },
+    {
+      "_id": "place-cafe",
+      "name": "Riverside Cafe",
+      "blurb": "A busy cafe near the river. No scenario is attached to this place yet; adding one in the CMS makes it light up on the map.",
+      "x": 66,
+      "y": 30,
+      "color": "#d8894f",
+      "scenarioId": ""
+    },
+    {
+      "_id": "place-park",
+      "name": "Maple Park",
+      "blurb": "A small park with a pond and a few benches. No scenario is attached to this place yet.",
+      "x": 52,
+      "y": 70,
+      "color": "#8a6fc7",
+      "scenarioId": ""
+    }
+  ],
+  "scenarios": [
+    {
+      "_id": "scenario-quiet-reader",
+      "title": "The quiet reader",
+      "intro": "A classmate looks upset. What you do next changes how the next ten minutes go.",
+      "start": "n_start",
+      "nodes": [
+        {
+          "id": "n_start",
+          "text": "You are studying in the library when you notice Jonas, a classmate, sitting alone by the window with his head down. His group project folder is closed on the table and he has not turned a page in a long while.",
+          "ending": false,
+          "outcome": "",
+          "choices": [
+            { "label": "Sit nearby and quietly ask if he wants to talk.", "xp": 10, "next": "n_talk", "feedback": "You gave him a way in without putting him on the spot." },
+            { "label": "Keep studying. It is probably not your business.", "xp": 0, "next": "n_ignore", "feedback": "You stayed out of it, and Jonas stays alone with whatever is wrong." },
+            { "label": "Call across the room and ask what is wrong.", "xp": 2, "next": "n_loud", "feedback": "Other people heard. Jonas looks even more uncomfortable." }
+          ]
+        },
+        {
+          "id": "n_talk",
+          "text": "Jonas shrugs, then says his group left him with all of the work and he feels like he is going to fail. He sounds more tired than angry.",
+          "ending": false,
+          "outcome": "",
+          "choices": [
+            { "label": "Listen, then ask what would help most.", "xp": 15, "next": "n_end_best", "feedback": "" },
+            { "label": "Tell him exactly how to fix it, right away.", "xp": 5, "next": "n_end_fix", "feedback": "" }
+          ]
+        },
+        {
+          "id": "n_ignore",
+          "text": "An hour later Jonas packs up and heads for the door, fast. You can still catch him.",
+          "ending": false,
+          "outcome": "",
+          "choices": [
+            { "label": "Catch up and tell him you noticed he seemed down.", "xp": 6, "next": "n_talk", "feedback": "A late check-in still counts. He slows down and looks at you." },
+            { "label": "Let him go.", "xp": 0, "next": "n_end_missed", "feedback": "" }
+          ]
+        },
+        {
+          "id": "n_loud",
+          "text": "Jonas mutters that he is fine and starts to pack up. A few heads are still turned toward you.",
+          "ending": false,
+          "outcome": "",
+          "choices": [
+            { "label": "Go over, apologize for the volume and offer to listen.", "xp": 5, "next": "n_talk", "feedback": "Owning the mistake gives him a reason to trust you." },
+            { "label": "Say nothing more and go back to your seat.", "xp": 0, "next": "n_end_missed", "feedback": "" }
+          ]
+        },
+        {
+          "id": "n_end_best",
+          "text": "Jonas lets out a long breath and tells you the whole story. By the end he is planning what to say to his group, and he thanks you for staying.",
+          "ending": true,
+          "outcome": "Heard",
+          "choices": []
+        },
+        {
+          "id": "n_end_fix",
+          "text": "Jonas nods and writes your plan down, but he looks like he never got to say how he felt. He thanks you quietly and leaves.",
+          "ending": true,
+          "outcome": "Helped, not heard",
+          "choices": []
+        },
+        {
+          "id": "n_end_missed",
+          "text": "Jonas goes home without talking to anyone. You hear later that his project went badly. There will be other chances to notice.",
+          "ending": true,
+          "outcome": "Missed it",
+          "choices": []
+        }
+      ]
+    }
+  ]
+}
