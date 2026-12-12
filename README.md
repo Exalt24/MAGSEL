@@ -16,6 +16,25 @@ Solo research project, presented at the WILLS 2025 Conference, Kyoto University 
 
 A learning environment normally reacts to what a student clicks. MAGSEL reacts to how the student says they feel. A Unity client sends free text to a local Flask service, gets back one of six emotion labels, and adapts. The same service generates quiz questions from a topic with a local Qwen2.5-0.5B model. That keeps the student's text and the quiz generation on the AI service you run yourself. Accounts are separate: the Express backend stores them in MongoDB Atlas.
 
+## Play a scenario in the browser
+
+![Screen recording of the WebGL build: a player named Sam opens the library on a city map, picks three choices in the quiet reader scenario, ends with 21 of 25 XP and level 2, then resets the progress](docs/scenario2d-demo.gif)
+
+*The browser build in `Frontend/Scenario2D/`, recorded in headless Chromium on 2026-12-13. Play it at [exalt24.github.io/MAGSEL](https://exalt24.github.io/MAGSEL/). It is a static page on GitHub Pages, so there is no server to wake up. The full clip is [docs/scenario2d-demo.mp4](docs/scenario2d-demo.mp4).*
+
+A second Unity project that ships as a WebGL page. A city map has three places. The library holds one branching scenario, "The quiet reader", with three opening choices and three endings, worth up to 25 XP in total. Each choice scores XP, the level is `1 + XP / 20`, and the best score per scenario is saved in the browser, so a reload says "Welcome back" with the XP kept.
+
+- **Content comes from a headless CMS.** At start the game queries a public Sanity dataset (project `8h27465q`, dataset `scenarios`) over the HTTP query API (`ContentLoader.cs`), checks the result (`ContentValidator.Check` in `ContentModel.cs`: broken links between story nodes, a place pointing at a missing scenario, a place off the map) and uses it. Editing a document in Sanity changes the live page with no rebuild.
+- **A versioned file is the fallback.** If the request fails, times out after 8 seconds or fails the check, the game loads `Assets/StreamingAssets/content.json` and says so in the footer. Open the page with `?cms=off` to see that path.
+- **Progress is one JSON record** under the key `magsel2d.save.v1` in PlayerPrefs, which is IndexedDB in the browser (`ProgressStore.cs`). There are no accounts: the save belongs to that browser profile.
+- **Art is generated in code.** The map, buildings, trees and avatar are sprites built at start (`MapView.cs`), so the project holds no bought or copied art.
+
+What it was tested against: the build was driven in headless Chromium with Playwright (`Frontend/Scenario2D/tools/drive_game.cjs`) on localhost and again on the Pages URL. The run enters a name, clicks the library, picks "Keep studying", continues, catches up, listens, and reaches the ending "Heard" with 21 XP and level 2. After a reload the footer shows the Sanity revision and the toast reads "21 XP saved". I also edited a place description in Sanity and saw it appear on the live page without a rebuild.
+
+**Build it yourself.** Unity 6000.6.5f1 with the WebGL module. From `Frontend/Scenario2D/`, run the editor method `Magsel.Scenario2D.Editor.BuildTools.BuildWebGL` in batch mode. It writes an uncompressed build to `Builds/WebGL/`, which any static host can serve. `cms/seed.mjs` loads `content.json` into your own Sanity dataset (`SANITY_TOKEN`, `SANITY_PROJECT_ID`, `SANITY_DATASET`), and `cms/schema.js` holds the Studio types.
+
+Limits of this build: it has one scenario, written for this build, and three places, two of which have no scenario yet. The save is local to one browser and the Reset progress button erases it. The text is drawn with Unity's built in GUI at a fixed 1280 by 720 layout, scaled to the window, so it is made for a desktop screen and has no touch layout. The 17 MB build downloads in full on the first visit. There is no automated test for it beyond the driven run above.
+
 ## What was hard
 
 - **Terrain that stays the same on every client.** The world is built with a Wave Function Collapse solver I wrote from scratch in C# (`Frontend/Metaverse/Assets/Scripts/Terrain/WaveFunctionCollapse.cs`). A networked manager keeps the generated terrain consistent across clients. `TerrainBenchmark.cs` measures generation time.
@@ -66,7 +85,7 @@ Then open `Frontend/Metaverse/` in Unity. Every server address the client uses i
 
 ## Stack
 
-Unity, C#, Python, PyTorch, Hugging Face Transformers, DistilBERT, Qwen2.5-0.5B-Instruct, Flask, Node.js, Express, MongoDB.
+Unity (WebGL build, Sanity CMS), C#, Python, PyTorch, Hugging Face Transformers, DistilBERT, Qwen2.5-0.5B-Instruct, Flask, Node.js, Express, MongoDB.
 
 ## License
 
