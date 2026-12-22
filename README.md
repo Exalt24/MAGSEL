@@ -41,6 +41,20 @@ Limits of this build: it has one scenario, written for this build, and three pla
 - **JSON from a 0.5B model.** `/generate_quiz` and `/generate_topic_chunk` need parseable JSON for the Unity side. A small model does not reliably produce it. The service strips markdown code fences (`remove_markdown_fences` in `appp.py`) and tries `json.loads`. On a parse failure it returns the raw generated text under `generated_quiz` or `generated_topic_chunk` instead. It does not guarantee strict JSON.
 - **Surprise is mapped to joy.** `EmotionAnalyzer.cs` rewrites a `surprise` prediction to `joy` before it drives the terrain. The client effectively uses five emotions.
 
+## Rewards screen in React
+
+![The rewards screen with all four castle layers built, the badge animation over them, the weekly boss and the mock event buttons](docs/rewards.png)
+
+A mobile casual rewards screen for the scenarios, built with React, TypeScript, PixiJS, Lottie and Rive. Play it at [exalt24.github.io/MAGSEL/rewards](https://exalt24.github.io/MAGSEL/rewards/). Source: [Frontend/Rewards](Frontend/Rewards).
+
+- **PixiJS** draws the castle in four layers that rise as XP grows, a mystery chest that rattles before it opens and glows by rarity, a weekly boss that shakes when hit, and the confetti.
+- **Lottie** plays the badge pop from a JSON file written by hand (`src/badge.json`).
+- **Rive** shows the chest rarity: the stars are a state machine whose number input is set from the game state. The `.riv` file is `rating_animation.riv` from Rive's own [rive-wasm](https://github.com/rive-app/rive-wasm) examples (MIT, licence beside the file).
+- **Sound** is synthesised with the Web Audio API and has an off switch.
+- **A mock event panel** fires each event, so the reactions can be judged before any backend exists. The page also takes the same events by `postMessage` from a same origin page that holds it in an iframe.
+
+The rules are pure functions with tests (`npm test`), and `tools/drive.cjs` drives the built page in headless Chromium at desktop and phone width. It was checked that way, with mock events only.
+
 ## Architecture
 
 ```mermaid
@@ -85,7 +99,7 @@ Then open `Frontend/Metaverse/` in Unity. Every server address the client uses i
 
 ## Stack
 
-Unity (WebGL build, Sanity CMS), C#, Python, PyTorch, Hugging Face Transformers, DistilBERT, Qwen2.5-0.5B-Instruct, Flask, Node.js, Express, MongoDB.
+Unity (WebGL build, Sanity CMS), C#, React, TypeScript, PixiJS, Lottie, Rive, Python, PyTorch, Hugging Face Transformers, DistilBERT, Qwen2.5-0.5B-Instruct, Flask, Node.js, Express, MongoDB.
 
 ## License
 

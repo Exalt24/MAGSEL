@@ -1,0 +1,25 @@
+{
+  "name": "magsel-rewards",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --experimental-strip-types --test tools/rules.test.ts"
+  },
+  "dependencies": {
+    "@rive-app/canvas": "^2.61.0",
+    "lottie-web": "^5.13.0",
+    "pixi.js": "^8.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
